@@ -234,6 +234,22 @@ $groups->inviteLink($groupId);     // ['code' => 'AbC…', 'link' => 'https://ch
 $groups->revokeInvite($groupId);   // old link stops working; returns the new one
 ```
 
+Know who added or removed someone — run `whatsapp:web:listen` and listen for the group events:
+
+```php
+use Kstmostofa\LaravelWhatsApp\Events\Web\GroupJoined;
+
+Event::listen(GroupJoined::class, function (GroupJoined $event) {
+    Log::info('Joined group', [
+        'group' => $event->groupId(),
+        'who' => $event->participants(),
+        'addedBy' => $event->addedBy(),   // null when they used an invite link
+    ]);
+});
+```
+
+`GroupLeft`, `GroupAdminChanged` and `GroupUpdated` work the same way — see [Events](/api/events#web-sidecar-events).
+
 Send to a group like any other chat:
 ```php
 WhatsApp::web('main')->messages()->sendText($group['gid']['_serialized'], 'Welcome!');
@@ -313,6 +329,10 @@ php artisan whatsapp:web:listen main
 | `message_revoke` | `Events\Web\MessageRevoked` (deleted for everyone) |
 | `message_reaction` | `Events\Web\MessageReaction` (added, changed, or removed) |
 | `message_edit` | `Events\Web\MessageEdited` (edited on any device) |
+| `group_join` | `Events\Web\GroupJoined` (added by an admin, or joined by link) |
+| `group_leave` | `Events\Web\GroupLeft` (left, or removed by an admin) |
+| `group_admin_changed` | `Events\Web\GroupAdminChanged` (made admin, or admin removed) |
+| `group_update` | `Events\Web\GroupUpdated` (subject, description, picture, settings) |
 
 Listen for them:
 ```php

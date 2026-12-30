@@ -24,6 +24,7 @@ const { runMessageAction } = require('./page-actions');
 const { ensureEditHook, editDeduper } = require('./edit-hook');
 const { mentionOptions, serializeMentions } = require('./mentions');
 const { unmuteDateFrom, parseInviteCode } = require('./chat-admin');
+const { serializeGroupNotification } = require('./group-events');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -285,9 +286,10 @@ async function bootSession(sessionId) {
     fromMe: !!(r.id && r.id.fromMe),
     timestamp: r.timestamp ?? null,
   }));
-  client.on('group_join', (n) => broadcast(sessionId, 'group_join', n));
-  client.on('group_leave', (n) => broadcast(sessionId, 'group_leave', n));
-  client.on('group_update', (n) => broadcast(sessionId, 'group_update', n));
+  // Who joined / left / was made admin, and who did it — see group-events.js.
+  for (const event of ['group_join', 'group_leave', 'group_admin_changed', 'group_update']) {
+    client.on(event, (n) => broadcast(sessionId, event, serializeGroupNotification(n)));
+  }
 
   // Don't await — initialize() resolves only after 'ready'. We want
   // /start to return immediately so the caller can poll for QR.

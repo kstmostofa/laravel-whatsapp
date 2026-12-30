@@ -328,7 +328,24 @@ event: disconnected
 data: {"sessionId":"main","reason":"…"}
 ```
 
-The stream also carries `authenticated`, `auth_failure`, `error`, `group_join`, `group_leave` and `group_update`. A `: ping` comment is sent every 20 seconds. `whatsapp:web:listen` reconnects if nothing arrives for 60 seconds.
+`group_join`, `group_leave`, `group_admin_changed` and `group_update` all carry the same body:
+
+```json
+{
+  "sessionId": "main",
+  "id": "false_1203…@g.us_3EB0…",
+  "chatId": "1203…@g.us",
+  "type": "add",
+  "author": "9665XXX@c.us",
+  "recipientIds": ["9665YYY@c.us"],
+  "body": "",
+  "timestamp": 1700000000
+}
+```
+
+`author` is who did it and `recipientIds` who it happened to. `type` is WhatsApp's notification type: `add`, `invite`, `linked_group_join`, `remove`, `leave`, `promote`, `demote`, `subject`, `description`, `picture`, `announce` or `restrict`.
+
+The stream also carries `authenticated`, `auth_failure` and `error`. A `: ping` comment is sent every 20 seconds. `whatsapp:web:listen` reconnects if nothing arrives for 60 seconds.
 
 ## ID normalization
 

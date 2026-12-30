@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrading
+- Restart the sidecar (`whatsapp:sidecar:stop`, then `whatsapp:sidecar:start`)
+  and `whatsapp:web:listen` to get the group events.
+- If you set `web.events` yourself in a published config, the four new
+  entries are merged in for you.
+
+### Added
+- Group events from the Web sidecar: `Events\Web\GroupJoined`,
+  `Events\Web\GroupLeft`, `Events\Web\GroupAdminChanged` and
+  `Events\Web\GroupUpdated`. A join says who was added and by whom
+  (`participants()`, `addedBy()`), a leave says who removed them
+  (`removedBy()`). All four broadcast on the session channel.
+- The sidecar now emits `group_admin_changed` (made admin, admin removed).
+
+### Changed
+- `group_join`, `group_leave` and `group_update` on the sidecar event stream
+  now have a fixed body with plain string IDs. Before, they were the raw
+  whatsapp-web.js object, where `id` was an object and `recipientIds` could
+  hold objects.
+
 ## [1.3.1] - 2026-11-25
 
 Fixes for the admin UI: buttons that did nothing when clicked, chat

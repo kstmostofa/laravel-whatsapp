@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kstmostofa\LaravelWhatsApp\Tests\Unit;
 
 use Kstmostofa\LaravelWhatsApp\Events\Web\Disconnected;
+use Kstmostofa\LaravelWhatsApp\Events\Web\GroupJoined;
 use Kstmostofa\LaravelWhatsApp\Events\Web\MessageAck;
 use Kstmostofa\LaravelWhatsApp\Events\Web\MessageCreated;
 use Kstmostofa\LaravelWhatsApp\Events\Web\MessageReaction;
@@ -54,6 +55,7 @@ class PublishedConfigTest extends TestCase
         // Keys added in later releases appear.
         $this->assertSame(MessageCreated::class, $config['web']['events']['message_create']);
         $this->assertSame(MessageReaction::class, $config['web']['events']['message_reaction']);
+        $this->assertSame(GroupJoined::class, $config['web']['events']['group_join']);
         $this->assertSame('manage-whatsapp', $config['broadcasting']['ability']);
         $this->assertTrue($config['web']['sidecar']['auto_start_sessions']);
         $this->assertSame('127.0.0.1', $config['web']['host']);
