@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-30
+
+Group events: know who joined or left a group, and who added or removed
+them.
+
 ### Upgrading
-- Restart the sidecar (`whatsapp:sidecar:stop`, then `whatsapp:sidecar:start`)
-  and `whatsapp:web:listen` to get the group events.
+- Run `composer update`, then restart the sidecar (`whatsapp:sidecar:stop`,
+  then `whatsapp:sidecar:start`) and `whatsapp:web:listen` to get the group
+  events.
 - If you set `web.events` yourself in a published config, the four new
   entries are merged in for you.
+- No migrations and no view changes.
 
 ### Added
 - Group events from the Web sidecar: `Events\Web\GroupJoined`,
@@ -26,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now have a fixed body with plain string IDs. Before, they were the raw
   whatsapp-web.js object, where `id` was an object and `recipientIds` could
   hold objects.
+- The chat screen's Livewire component is split into smaller traits. Same
+  component name, route and UI. Contributed by
+  [django23](https://github.com/django23).
 
 ## [1.3.1] - 2026-11-25
 
@@ -543,7 +553,8 @@ Initial public release.
   - Laravel 11 / 12 → PHP 8.2+
   - Laravel 13 → PHP 8.4+ (Symfony 8 is pulled in transitively and requires 8.4)
 
-[Unreleased]: https://github.com/kstmostofa/laravel-whatsapp/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/kstmostofa/laravel-whatsapp/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/kstmostofa/laravel-whatsapp/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/kstmostofa/laravel-whatsapp/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/kstmostofa/laravel-whatsapp/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/kstmostofa/laravel-whatsapp/compare/v1.2.1...v1.2.2
