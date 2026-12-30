@@ -109,6 +109,10 @@ Dispatched by `whatsapp:web:listen` as the sidecar's SSE stream emits.
 | `Events\Web\MessageRevoked` | `message_revoke` |
 | `Events\Web\MessageReaction` | `message_reaction` |
 | `Events\Web\MessageEdited` | `message_edit` |
+| `Events\Web\GroupJoined` | `group_join` |
+| `Events\Web\GroupLeft` | `group_leave` |
+| `Events\Web\GroupAdminChanged` | `group_admin_changed` |
+| `Events\Web\GroupUpdated` | `group_update` |
 
 All Web events carry `$sessionId` so listeners can disambiguate when multiple sessions are paired.
 
@@ -202,6 +206,62 @@ $event->original();    // the original message array, when whatsapp-web.js still
 
 Broadcast name: `message.revoked`.
 
+### `Events\Web\GroupJoined`
+
+Someone joined a group the paired account is in: an admin added them, or they used an invite link.
+
+```php
+$event->groupId();        // 1203…@g.us
+$event->participants();   // ['9665YYY@c.us'] — who joined
+$event->addedBy();        // the admin who added them, or null when they joined by link
+$event->viaInviteLink();
+$event->timestamp();
+```
+
+Broadcast name: `group.joined`.
+
+### `Events\Web\GroupLeft`
+
+Someone left a group, or an admin removed them.
+
+```php
+$event->groupId();
+$event->participants();   // who is gone
+$event->wasRemoved();     // true when an admin removed them
+$event->removedBy();      // the admin who removed them, or null when they left on their own
+```
+
+Broadcast name: `group.left`.
+
+### `Events\Web\GroupAdminChanged`
+
+Group members were made admin, or had admin removed.
+
+```php
+$event->groupId();
+$event->participants();   // who was promoted or demoted
+$event->promoted();
+$event->demoted();
+$event->author();         // the admin who did it
+```
+
+Broadcast name: `group.admin_changed`.
+
+### `Events\Web\GroupUpdated`
+
+A group setting changed.
+
+```php
+$event->groupId();
+$event->type();     // subject, description, picture, announce or restrict
+$event->body();     // the new subject, on a subject change
+$event->author();   // who changed it
+```
+
+Broadcast name: `group.updated`.
+
+All four group events also expose `type()` (WhatsApp's own notification type) and the raw `$payload`: `id`, `chatId`, `type`, `author`, `recipientIds`, `body`, `timestamp`. They fire only for groups the paired account is a member of, and only while the session is connected.
+
 ### `Events\Web\SessionReady`
 
 Fired once the session is connected and ready. Broadcast name: `session.ready`.
@@ -228,6 +288,10 @@ When `WHATSAPP_BROADCAST=true`, the Web events push to channel `{prefix}.session
 | `Web\MessageRevoked` | `message.revoked` |
 | `Web\MessageReaction` | `message.reaction` |
 | `Web\MessageEdited` | `message.edited` |
+| `Web\GroupJoined` | `group.joined` |
+| `Web\GroupLeft` | `group.left` |
+| `Web\GroupAdminChanged` | `group.admin_changed` |
+| `Web\GroupUpdated` | `group.updated` |
 | `Web\QrGenerated` | `qr.generated` |
 | `Web\SessionReady` | `session.ready` |
 | `Web\Disconnected` | `session.disconnected` |

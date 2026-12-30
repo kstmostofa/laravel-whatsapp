@@ -8,6 +8,10 @@ use Kstmostofa\LaravelWhatsApp\Events\MessageReceived;
 use Kstmostofa\LaravelWhatsApp\Events\MessageStatusUpdate;
 use Kstmostofa\LaravelWhatsApp\Events\TemplateStatusUpdate;
 use Kstmostofa\LaravelWhatsApp\Events\Web\Disconnected;
+use Kstmostofa\LaravelWhatsApp\Events\Web\GroupAdminChanged;
+use Kstmostofa\LaravelWhatsApp\Events\Web\GroupJoined;
+use Kstmostofa\LaravelWhatsApp\Events\Web\GroupLeft;
+use Kstmostofa\LaravelWhatsApp\Events\Web\GroupUpdated;
 use Kstmostofa\LaravelWhatsApp\Events\Web\MessageAck;
 use Kstmostofa\LaravelWhatsApp\Events\Web\MessageCreated;
 use Kstmostofa\LaravelWhatsApp\Events\Web\MessageEdited;
@@ -166,6 +170,12 @@ return [
             'message_revoke' => MessageRevoked::class,
             'message_reaction' => MessageReaction::class,
             'message_edit' => MessageEdited::class,
+            // Group membership and settings. `group_join` / `group_leave` say who
+            // added or removed whom.
+            'group_join' => GroupJoined::class,
+            'group_leave' => GroupLeft::class,
+            'group_admin_changed' => GroupAdminChanged::class,
+            'group_update' => GroupUpdated::class,
         ],
     ],
 
